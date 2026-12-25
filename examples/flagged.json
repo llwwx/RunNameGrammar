@@ -1,0 +1,40 @@
+{
+  "delimiter": "__",
+  "fields": [
+    {
+      "name": "version",
+      "type": "enum",
+      "values": [
+        "v1"
+      ]
+    },
+    {
+      "name": "seed",
+      "type": "uint"
+    },
+    {
+      "name": "split",
+      "type": "enum",
+      "values": [
+        "val",
+        "test"
+      ]
+    }
+  ],
+  "names": [
+    "v1__0__val",
+    "v1__00__val"
+  ],
+  "expected": {
+    "version": [
+      "v1"
+    ],
+    "seed": [
+      0
+    ],
+    "split": [
+      "val",
+      "test"
+    ]
+  }
+}
