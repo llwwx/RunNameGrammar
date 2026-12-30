@@ -62,7 +62,7 @@ runnamegrammar examples/flagged.json
 
 ## How it works
 
-Use a strict delimiter grammar and ordered field definitions with enum or unsigned-integer types. Parse names, canonicalize integer fields, detect semantic aliases (seed01 vs seed1) and validate a declared complete factorial expectation of field values.
+Parse names against an ordered list of fields. For example, `v1__01__val` and `v1__1__val` both have integer seed 1. After normalizing typed fields, check for aliases, missing runs and unexpected combinations.
 
 ## Integration
 

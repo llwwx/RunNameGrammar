@@ -62,7 +62,7 @@ runnamegrammar examples/flagged.json
 
 ## 工作原理
 
-按 delimiter 切分 names，fields 指定枚举或无符号整数。可用 expected 声明最多一万个组合，按类型归一后检查别名与缺项。
+按声明顺序解析名称中的枚举和无符号整数字段。例如，`v1__01__val` 和 `v1__1__val` 中的整数种子都解析为 1。按类型归一字段后，检查语义别名、缺少的任务和计划外组合。
 
 ## 集成示例
 
@@ -106,7 +106,7 @@ runnamegrammar examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`delimiter` 是非空分隔符。`fields` 按顺序声明 `name` 与 `type`，类型为 `enum` 或 `uint`。枚举字段另需 `values`。`names` 是字符串数组。可选的 `expected` 按字段列出完整网格的取值，组合总数最多为 10,000。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -145,7 +145,7 @@ runnamegrammar [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-名称相同不证明运行内容一致。
+标识按名称处理，不作为文件路径使用。名称归一后相同不能证明运行内容相同。工具不执行重命名。
 
 ## 开发验证
 
