@@ -1,28 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>RunNameGrammar · Parse experiment IDs into explicit version, seed and split fields.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#78eac6" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#78eac6" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#78eac6" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#78eac6" text-anchor="start">EXPERIMENT  TRACKING</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">RunNameGrammar</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">Parse experiment IDs into explicit version,</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">seed and split fields.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#78eac6"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">missing_grid</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">1</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">RunNameGrammar</title>
+<desc id="desc">Valid names, missing runs</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="0.00" y="0.00" width="1200.00" height="18.00" rx="0" fill="#142542" stroke="none" stroke-width="1" />
+<rect x="13.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="55.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="97.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="139.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="181.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="223.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="265.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="307.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="349.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="391.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="433.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="475.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="517.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="559.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="601.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="643.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="685.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="727.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="769.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="811.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="853.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="895.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="937.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="979.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="1021.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="1063.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="1105.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="1147.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<rect x="1189.00" y="4.00" width="22.00" height="10.00" rx="3" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<text x="52.0" y="77.0" fill="#046758" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >EXPERIMENTS  /  NAMING RULES</text>
+<text x="48.0" y="175.0" fill="#142542" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="74.45" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >RunNameGrammar</text>
+<text x="48.0" y="234.0" fill="#142542" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="36.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >Valid names, missing runs</text>
+<text x="52.0" y="306.0" fill="#4b576a" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="22.00" font-weight="640" text-anchor="start" letter-spacing="0" xml:space="preserve" >version  __  seed  __  split</text>
+<g transform="translate(953 186) rotate(-9) scale(1)">
+<rect x="-173.00" y="-126.00" width="353.00" height="76.00" rx="7" fill="#046758" stroke="none" stroke-width="1" />
+<circle cx="-174.00" cy="-88.00" r="12.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="181.00" cy="-88.00" r="12.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="-102.00" cy="-88.00" r="4.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="-86.00" cy="-88.00" r="4.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="-70.00" cy="-88.00" r="4.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="-54.00" cy="-88.00" r="4.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<text x="50.0" y="-73.0" fill="#f8f5e9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="49.00" font-weight="680" text-anchor="middle" letter-spacing="0" xml:space="preserve" >v1</text>
+<rect x="-173.00" y="-38.00" width="353.00" height="76.00" rx="7" fill="#eeb231" stroke="none" stroke-width="1" />
+<circle cx="-174.00" cy="0.00" r="12.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="181.00" cy="0.00" r="12.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="-102.00" cy="0.00" r="4.00" fill="#142542" stroke="none" stroke-width="1" />
+<circle cx="-86.00" cy="0.00" r="4.00" fill="#142542" stroke="none" stroke-width="1" />
+<circle cx="-70.00" cy="0.00" r="4.00" fill="#142542" stroke="none" stroke-width="1" />
+<circle cx="-54.00" cy="0.00" r="4.00" fill="#142542" stroke="none" stroke-width="1" />
+<text x="50.0" y="15.0" fill="#142542" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="49.00" font-weight="680" text-anchor="middle" letter-spacing="0" xml:space="preserve" >00</text>
+<rect x="-173.00" y="50.00" width="353.00" height="76.00" rx="7" fill="#142542" stroke="none" stroke-width="1" />
+<circle cx="-174.00" cy="88.00" r="12.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="181.00" cy="88.00" r="12.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="-102.00" cy="88.00" r="4.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="-86.00" cy="88.00" r="4.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="-70.00" cy="88.00" r="4.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<circle cx="-54.00" cy="88.00" r="4.00" fill="#f8f5e9" stroke="none" stroke-width="1" />
+<text x="50.0" y="103.0" fill="#f8f5e9" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="49.00" font-weight="680" text-anchor="middle" letter-spacing="0" xml:space="preserve" >val</text>
+</g>
 </svg>

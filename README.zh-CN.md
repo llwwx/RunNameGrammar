@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="RunNameGrammar · 实验名称字段、类型及组合覆盖、整数语义别名核验" width="100%">
-
-**按实际排期核对实验名称，避免虚构缺失任务。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/RunNameGrammar/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="RunNameGrammar · 名字都合法，实验却没跑齐" width="100%">
+
+**把实验名称解析为有类型的字段，对照稀疏计划找出漏跑和计划外的实验。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 两颗种子都安排验证，但只安排种子 0 测试。完整网格会多出一个任务。稀疏计划能识别计划外的 `v1__1__test`，并找出两个缺项。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python runnamegrammar.py examples/sparse.json --json
@@ -22,11 +22,20 @@ python runnamegrammar.py examples/sparse.json --json
 
 [输入](examples/sparse.json) → [完整报告](examples/sparse.report.json)，`REVIEW`，退出码 `1`。
 
+<img src="assets/concept.zh-CN.svg" alt="两个名称都能解析。只有种子 0 安排了测试，结果漏了两项，种子 1 的测试在计划之外。" width="100%">
+
+> 核对计划组合，再补跑种子 0 的 test 和种子 1 的 val。00 的前导零不会产生新种子。
+
+<details>
+<summary>查看 JSON 示例</summary>
+
 报告中的 `summary`
 
 ```json
 {"names":2,"unique_runs":2,"violations":0,"missing_grid":2,"unexpected_grid":1,"planned_runs":3}
 ```
+
+</details>
 
 ## 只声明计划内的组合
 
@@ -40,7 +49,9 @@ python runnamegrammar.py examples/sparse.json --json
 - 划分名称变化。
 - 实验网格缺少组合。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · missing_grid" width="100%">
+## 工作原理
+
+按声明顺序解析名称中的枚举和无符号整数字段。例如，`v1__01__val` 和 `v1__1__val` 中的整数种子都解析为 1。按类型归一字段后，检查语义别名、缺少的任务和计划外组合。
 
 ## 快速开始
 
@@ -58,11 +69,7 @@ runnamegrammar examples/clean.json --json
 runnamegrammar examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="RunNameGrammar 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-按声明顺序解析名称中的枚举和无符号整数字段。例如，`v1__01__val` 和 `v1__1__val` 中的整数种子都解析为 1。按类型归一字段后，检查语义别名、缺少的任务和计划外组合。
+<img src="assets/demo.zh-CN.svg" alt="RunNameGrammar 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -148,6 +155,8 @@ runnamegrammar [-h] [--version] [--json] input
 标识按名称处理，不作为文件路径使用。名称归一后相同不能证明运行内容相同。工具不执行重命名。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="RunNameGrammar · Parse experiment IDs into explicit version, seed and split fields." width="100%">
-
-**Check run names against the experiments actually scheduled.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/RunNameGrammar/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="RunNameGrammar · Valid names, missing runs" width="100%">
+
+**Parse experiment names into typed fields and compare them with a sparse run plan to find missing or unexpected jobs.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 Both seeds need validation, but only seed 0 needs a test run. A complete grid would invent a fourth job. The sparse plan flags `v1__1__test` as unexpected and finds two missing jobs.
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python runnamegrammar.py examples/sparse.json --json
@@ -22,11 +22,20 @@ python runnamegrammar.py examples/sparse.json --json
 
 [Input](examples/sparse.json) → [Full report](examples/sparse.report.json) · `REVIEW` · exit `1`.
 
+<img src="assets/concept.svg" alt="Both names parse. Only seed 0 has a planned test, leaving two jobs missing and seed 1’s test outside the plan." width="100%">
+
+> Check the planned combinations, then queue seed 0 on test and seed 1 on val. The leading zero in 00 does not create another seed.
+
+<details>
+<summary>Inspect the JSON example</summary>
+
 Reported `summary`
 
 ```json
 {"names":2,"unique_runs":2,"violations":0,"missing_grid":2,"unexpected_grid":1,"planned_runs":3}
 ```
+
+</details>
 
 ## Declare only scheduled combinations
 
@@ -40,7 +49,9 @@ Start with `names: []` to inspect outstanding work before the first run. Read `d
 - A split name drifts.
 - The experiment grid loses a cell.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · missing_grid" width="100%">
+## How it works
+
+Parse names against an ordered list of fields. For example, `v1__01__val` and `v1__1__val` both have integer seed 1. After normalizing typed fields, check for aliases, missing runs and unexpected combinations.
 
 ## Quick start
 
@@ -58,11 +69,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 runnamegrammar examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="RunNameGrammar terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Parse names against an ordered list of fields. For example, `v1__01__val` and `v1__1__val` both have integer seed 1. After normalizing typed fields, check for aliases, missing runs and unexpected combinations.
+<img src="assets/demo.svg" alt="RunNameGrammar terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -148,6 +155,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 IDs are names only, not filesystem paths. A semantic collision does not prove identical run contents. No automatic renaming.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
