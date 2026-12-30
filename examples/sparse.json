@@ -1,0 +1,45 @@
+{
+  "delimiter": "__",
+  "fields": [
+    {
+      "name": "version",
+      "type": "enum",
+      "values": [
+        "v1"
+      ]
+    },
+    {
+      "name": "seed",
+      "type": "uint"
+    },
+    {
+      "name": "split",
+      "type": "enum",
+      "values": [
+        "val",
+        "test"
+      ]
+    }
+  ],
+  "names": [
+    "v1__00__val",
+    "v1__1__test"
+  ],
+  "expected_runs": [
+    {
+      "version": "v1",
+      "seed": 0,
+      "split": "val"
+    },
+    {
+      "version": "v1",
+      "seed": 1,
+      "split": "val"
+    },
+    {
+      "version": "v1",
+      "seed": 0,
+      "split": "test"
+    }
+  ]
+}

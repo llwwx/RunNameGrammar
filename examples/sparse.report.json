@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "names": 2,
+    "unique_runs": 2,
+    "violations": 0,
+    "missing_grid": 2,
+    "unexpected_grid": 1,
+    "planned_runs": 3
+  },
+  "details": {
+    "parsed": [
+      {
+        "name": "v1__00__val",
+        "fields": {
+          "version": "v1",
+          "seed": 0,
+          "split": "val"
+        }
+      },
+      {
+        "name": "v1__1__test",
+        "fields": {
+          "version": "v1",
+          "seed": 1,
+          "split": "test"
+        }
+      }
+    ],
+    "errors": [],
+    "missing": [
+      {
+        "version": "v1",
+        "seed": 0,
+        "split": "test"
+      },
+      {
+        "version": "v1",
+        "seed": 1,
+        "split": "val"
+      }
+    ],
+    "unexpected": [
+      {
+        "version": "v1",
+        "seed": 1,
+        "split": "test"
+      }
+    ]
+  }
+}

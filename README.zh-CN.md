@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="RunNameGrammar · 实验名称字段、类型及组合覆盖、整数语义别名核验" width="100%">
 
-**实验名称字段、类型及组合覆盖、整数语义别名核验**
+**按实际排期核对实验名称，避免虚构缺失任务。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+两颗种子都安排验证，但只安排种子 0 测试。完整网格会多出一个任务。稀疏计划能识别计划外的 `v1__1__test`，并找出两个缺项。
+
+```bash
+python runnamegrammar.py examples/sparse.json --json
+```
+
+[输入](examples/sparse.json) → [完整报告](examples/sparse.report.json)，`REVIEW`，退出码 `1`。
+
+报告中的 `summary`
+
+```json
+{"names":2,"unique_runs":2,"violations":0,"missing_grid":2,"unexpected_grid":1,"planned_runs":3}
+```
+
+## 只声明计划内的组合
+
+使用 `expected_runs` 显式声明 1 到 10,000 个对象。每项都要准确包含语法定义的所有字段。枚举值为字符串，无符号整数可写成 JSON 整数或包含 1 到 9 位 ASCII 数字的字符串。种子 `"00"` 和 `0` 表示同一任务。归一化后不得出现重复计划。
+
+首次运行前可传 `names: []` 查看待办。按类型解析的缺失与计划外字段分别见 `details.missing` 和 `details.unexpected`。完整网格仍使用 `expected`，两种计划不可同时指定。检查不会创建任务或重命名文件。
 
 ## 为什么用 RunNameGrammar
 

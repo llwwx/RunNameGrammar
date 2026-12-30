@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="RunNameGrammar · Parse experiment IDs into explicit version, seed and split fields." width="100%">
 
-**Parse experiment IDs into explicit version, seed and split fields.**
+**Check run names against the experiments actually scheduled.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,28 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+Both seeds need validation, but only seed 0 needs a test run. A complete grid would invent a fourth job. The sparse plan flags `v1__1__test` as unexpected and finds two missing jobs.
+
+```bash
+python runnamegrammar.py examples/sparse.json --json
+```
+
+[Input](examples/sparse.json) → [Full report](examples/sparse.report.json) · `REVIEW` · exit `1`.
+
+Reported `summary`
+
+```json
+{"names":2,"unique_runs":2,"violations":0,"missing_grid":2,"unexpected_grid":1,"planned_runs":3}
+```
+
+## Declare only scheduled combinations
+
+Use `expected_runs` for 1 to 10,000 explicit objects. Each must supply exactly the fields in the grammar. Enum values are strings. Unsigned integers can be JSON integers or strings of one to nine ASCII digits. Seed `"00"` and seed `0` name the same run. Duplicate planned rows after normalization are invalid.
+
+Start with `names: []` to inspect outstanding work before the first run. Read `details.missing` and `details.unexpected` as typed fields. Use `expected` for a full grid. The two plan forms are mutually exclusive. The checker neither creates runs nor renames files.
 
 ## Why RunNameGrammar?
 

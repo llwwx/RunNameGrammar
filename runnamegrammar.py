@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Parse experiment IDs into explicit version, seed and split fields."""
 
 from __future__ import annotations
 
@@ -43,12 +43,35 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "RunNameGrammar"
 TAGLINE = "Parse experiment IDs into explicit version, seed and split fields."
+
+
+def _sparse_plan(data, fields, token):
+    """Validate each planned run as a complete row, without a Cartesian expansion."""
+    plan = rows(data, "expected_runs")
+    if not 1 <= len(plan) <= 10_000:
+        raise ValueError("expected_runs requires 1 to 10000 rows")
+    result = set()
+    for index, row in enumerate(plan):
+        if row.keys() != fields.keys():
+            raise ValueError(f"expected_runs[{index}] must supply all fields")
+        key = tuple(token(k, row[k]) for k in fields)
+        if key in result:
+            raise ValueError(f"duplicate planned run at row {index}")
+        result.add(key)
+    return result
 
 
 def analyze(data, base_dir):
@@ -62,7 +85,7 @@ def analyze(data, base_dir):
         not isinstance(sep, str)
         or not sep
         or not isinstance(names, list)
-        or not names
+        or (not names and "expected_runs" not in data)
         or len(fields) == 0
         or len(fields) > 10
     ):
@@ -90,10 +113,12 @@ def analyze(data, base_dir):
 
     def token(k, v):
         if types[k] == "enum":
-            if v not in fs[k]:
+            if not isinstance(v, str) or v not in fs[k]:
                 raise ValueError("enum")
             return v
-        if not re.fullmatch(r"[0-9]{1,9}", v):
+        if type(v) is int:
+            return integer(v, 0, 999_999_999)
+        if not isinstance(v, str) or not re.fullmatch(r"[0-9]{1,9}", v):
             raise ValueError("uint")
         return int(v)
 
@@ -116,7 +141,12 @@ def analyze(data, base_dir):
     expected = data.get("expected")
     missing = []
     extra = []
-    if expected is not None:
+    grid = None
+    if "expected_runs" in data:
+        if "expected" in data:
+            raise ValueError("choose expected or expected_runs")
+        grid = _sparse_plan(data, fs, token)
+    elif expected is not None:
         if not isinstance(expected, dict) or expected.keys() != fs.keys():
             raise ValueError("invalid expected grid")
         vals = []
@@ -131,9 +161,10 @@ def analyze(data, base_dir):
         if math.prod(map(len, vals)) > 10000:
             raise ValueError("grid too large")
         grid = set(product(*vals))
+    if grid is not None:
         missing = [dict(zip(fs, x, strict=True)) for x in sorted(grid - parsed.keys())]
         extra = [dict(zip(fs, x, strict=True)) for x in sorted(parsed.keys() - grid)]
-    return report(
+    result = report(
         not (errors or missing or extra),
         {
             "names": len(names),
@@ -144,6 +175,9 @@ def analyze(data, base_dir):
         },
         {"parsed": out, "errors": errors, "missing": missing, "unexpected": extra},
     )
+    if "expected_runs" in data:
+        result["summary"]["planned_runs"] = len(grid)
+    return result
 
 
 def main(argv=None):
@@ -157,12 +191,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
